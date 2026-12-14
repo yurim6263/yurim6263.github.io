@@ -35,7 +35,8 @@
     <h1>좋은 숫자보다,<br>믿을 수 있는 숫자를 만듭니다.</h1>
     <p class="lead">전자공학 기반 신호 분석에서 시작해 시계열·머신러닝·딥러닝 모델링을 거쳤습니다. 평가가 낙관적으로 나오는 지점을 찾아 <b>검증 방식과 한계까지 함께 기록</b>하고, 최근에는 FastAPI·PostgreSQL로 범위를 넓혀 AI 기능이 서비스로 이어지는 과정을 만들고 있습니다.</p>
     <div class="actions">
-      <a class="btn primary" href="#projects">대표 프로젝트 보기</a>
+      <a class="btn primary" href="assets/yurim-lee-ai-data-portfolio.pdf">PDF 포트폴리오 받기</a>
+      <a class="btn" href="#projects">대표 프로젝트 보기</a>
       <a class="btn" href="https://github.com/yurim6263">GitHub</a>
       <a class="btn" href="mailto:dbfla6263@naver.com">Email</a>
     </div>
@@ -48,6 +49,61 @@
     </ol>
   </div>
 </div>
+
+<section id="reel" class="tight">
+  <div class="wrap">
+    <figure class="reel">
+      <video id="reel-video" poster="assets/reel/poster.webp" muted loop playsinline preload="none" aria-label="이유림 쇼릴 2026. 대표 프로젝트 세 가지의 핵심 장면">
+        <source src="assets/reel/showreel.mp4" type="video/mp4">
+      </video>
+      <figcaption>
+        <span>약 40초 쇼릴. 대표 프로젝트 세 가지의 핵심 장면을 담았습니다: Bearing RUL의 검증 방식 비교, Five Weathers의 예측 결과와 한계, semi-ai 시연.</span>
+        <span class="ctl"><button type="button" id="reel-toggle">일시 정지</button><a href="assets/reel/showreel.mp4" download>MP4 내려받기</a></span>
+      </figcaption>
+    </figure>
+  </div>
+</section>
+
+<section id="map" class="tight">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>기술과 경험의 관계</h2>
+      <p>기술을 고르면 그 기술을 쓴 경험이 표시돼요. 경험을 누르면 해당 내용으로 이동해요.</p>
+    </div>
+    <div class="nm" id="nm" aria-label="기술과 경험의 N 대 M 관계도">
+      <div class="nm-col nm-skills"><div class="nm-head"><b>skills</b><span>기술</span></div><div id="nm-skills"></div></div>
+      <svg class="nm-svg" id="nm-svg" aria-hidden="true"></svg>
+      <div class="nm-col nm-exps"><div class="nm-head"><b>experiences</b><span>경험</span></div><div id="nm-exps"></div></div>
+    </div>
+    <img class="nm-print" src="assets/graph-print.svg" alt="기술 14개와 프로젝트 6개를 잇는 관계도" width="674" height="506">
+    <script type="application/json" id="graph-data">{
+  "experiences": [
+    {"id": "bearing-rul",   "name": "Bearing RUL Prediction", "sub": "개인 프로젝트, 시계열 검증"},
+    {"id": "five-weathers", "name": "Five Weathers",          "sub": "팀 → 개인 확장, 최우수상"},
+    {"id": "semi-ai",       "name": "semi-ai · 이브",         "sub": "5인 팀 조장, 2026.10"},
+    {"id": "segnal",        "name": "segnal",                 "sub": "해커톤 팀, 2026.11"},
+    {"id": "jobflow",       "name": "JobFlow",                "sub": "개인 프로젝트, 2026.09"},
+    {"id": "flow-calendar", "name": "Flow Calendar",          "sub": "개인 프로젝트, 직접 사용 중"}
+  ],
+  "skills": [
+    {"name": "Python",              "uses": ["bearing-rul","five-weathers","semi-ai","segnal","jobflow","flow-calendar"]},
+    {"name": "Pandas · NumPy",      "uses": ["bearing-rul","five-weathers"]},
+    {"name": "scikit-learn · XGBoost", "uses": ["bearing-rul","five-weathers"]},
+    {"name": "Time Series · ConvLSTM", "uses": ["bearing-rul","five-weathers"]},
+    {"name": "Survival Analysis",   "uses": ["segnal"]},
+    {"name": "FastAPI",             "uses": ["five-weathers","semi-ai","segnal","jobflow"]},
+    {"name": "PostgreSQL",          "uses": ["five-weathers","semi-ai","jobflow"]},
+    {"name": "RAG · LLM API",       "uses": ["five-weathers","semi-ai","segnal","jobflow","flow-calendar"]},
+    {"name": "React",               "uses": ["five-weathers","segnal","jobflow"]},
+    {"name": "Next.js · three.js",  "uses": ["semi-ai"]},
+    {"name": "Node.js",             "uses": ["five-weathers","semi-ai","segnal","jobflow"]},
+    {"name": "TypeScript",          "uses": ["semi-ai","segnal"]},
+    {"name": "Docker · AWS",        "uses": ["semi-ai"]},
+    {"name": "PySide6 · SQLite",    "uses": ["flow-calendar"]}
+  ]
+}</script>
+  </div>
+</section>
 
 <section id="projects">
   <div class="wrap">
@@ -161,6 +217,19 @@
       <h3>semi-ai · AI 운영 비서 "이브"</h3>
       <p class="tagline">설비와 생산을 지켜보다가 문제가 생기면 "무엇이 문제인지, 생산에 어떤 영향이 있는지, 어떻게 안전하게 조치하는지"를 근거와 함께 알려 주고 문서 초안까지 쓰는 자동차 부품 절삭가공 라인 운영 관리 플랫폼입니다.</p>
 
+      <figure class="shot video">
+        <video controls preload="none" poster="assets/video/semi-ai-demo-poster.webp" playsinline aria-label="semi-ai 시연 영상 하이라이트">
+          <source src="assets/video/semi-ai-demo.mp4" type="video/mp4">
+        </video>
+        <figcaption>시연 영상 하이라이트 (71초). 3D 라인 모니터링, 긴급 알람, 지침카드, AI 비서 이브, 일일 보고서까지의 흐름입니다. 모든 운영 데이터는 가상입니다.</figcaption>
+      </figure>
+      <div class="gallery">
+        <figure class="shot"><img src="assets/shots/semi-ai-line-3d.webp" alt="3D 라인 모니터링 화면. 설비 카드와 색으로 상태를 보여준다" width="1280" height="720" loading="lazy"><figcaption>3D 라인 모니터링: 설비 카드와 색으로 상태를 바로 확인</figcaption></figure>
+        <figure class="shot"><img src="assets/shots/semi-ai-alarm.webp" alt="VF2-01 설비의 긴급 정지 알람 팝업" width="1280" height="720" loading="lazy"><figcaption>정지 등급 알람은 화면 가운데에 긴급 알림으로 표시</figcaption></figure>
+        <figure class="shot"><img src="assets/shots/semi-ai-guidecard.webp" alt="알람의 원인과 먼저 할 일을 보여주는 지침카드" width="1280" height="720" loading="lazy"><figcaption>지침카드: 원인, 먼저 할 일, 생산 영향을 근거와 함께</figcaption></figure>
+        <figure class="shot"><img src="assets/shots/semi-ai-assistant.webp" alt="AI 비서 이브 채팅 화면" width="1280" height="720" loading="lazy"><figcaption>AI 비서 "이브": 사내 문서 검색과 출처 표시</figcaption></figure>
+      </div>
+
       <div class="rows">
         <div class="row">
           <div class="k">맡은 일<br>데이터 / ML</div>
@@ -253,8 +322,8 @@
         </div>
       </div>
       <div class="row">
-        <div class="k">2026.07 – 2026.11<small>수료</small></div>
-        <div class="v"><b>포스코 K-뉴딜 아카데미 · LLM 기반 스마트팩토리 AI Assistant 개발 과정</b><br>React · FastAPI · Database · LLM API · AWS/Linux 배포</div>
+        <div class="k">2026.07 – 2026.11<small>560시간 · 수료</small></div>
+        <div class="v"><b>포스코 K-뉴딜 아카데미 · LLM 기반 스마트팩토리 AI Assistant 개발 과정</b> <span class="badge award">🏆 교육 개인 우수상</span><br>React · FastAPI · Database · LLM API · AWS/Linux 배포</div>
       </div>
       <div class="row">
         <div class="k">2025.10 – 2026.04<small>960시간</small></div>
@@ -273,7 +342,7 @@
     <div class="simple">
       <div class="row"><div class="k">AI · Data</div><div class="v"><div class="chips"><span class="chip">Python</span><span class="chip">Pandas</span><span class="chip">NumPy</span><span class="chip">scikit-learn</span><span class="chip">XGBoost</span><span class="chip">Time Series</span><span class="chip">Feature Engineering</span><span class="chip">ConvLSTM</span><span class="chip">Walk-forward Validation</span></div></div></div>
       <div class="row"><div class="k">서비스 연결<br>Backend · DB</div><div class="v"><div class="chips"><span class="chip">FastAPI</span><span class="chip">PostgreSQL</span><span class="chip">MySQL</span><span class="chip">Supabase</span><span class="chip">REST API</span><span class="chip">RAG</span><span class="chip">LLM API</span></div></div></div>
-      <div class="row"><div class="k">Frontend</div><div class="v"><div class="chips"><span class="chip">React</span><span class="chip">JavaScript</span><span class="chip">HTML / CSS</span><span class="chip">Solara</span></div></div></div>
+      <div class="row"><div class="k">Frontend · Runtime</div><div class="v"><div class="chips"><span class="chip">React</span><span class="chip">Next.js</span><span class="chip">three.js</span><span class="chip">Node.js</span><span class="chip">TypeScript</span><span class="chip">JavaScript</span><span class="chip">HTML / CSS</span><span class="chip">Tailwind CSS</span><span class="chip">Solara</span></div></div></div>
       <div class="row"><div class="k">Infra · Tools</div><div class="v"><div class="chips"><span class="chip">Git / GitHub</span><span class="chip">Linux</span><span class="chip">Docker</span><span class="chip">AWS</span></div></div></div>
     </div>
   </div>
@@ -300,5 +369,6 @@
     <a href="v1/">이전 버전 보기</a>
   </div>
 </footer>
+<script src="assets/site.js" defer></script>
 </body>
 </html>
