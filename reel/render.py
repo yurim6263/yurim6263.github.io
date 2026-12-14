@@ -15,8 +15,8 @@ def font(name, size): return ImageFont.truetype(F + name, size)
 KR, KRB, MONO = "malgun.ttf", "malgunbd.ttf", "consola.ttf"
 
 SCENES = [  # (이름, 길이 s, 라벨)
-    ("title", 4.0, ""), ("bearing", 11.0, "개인 프로젝트"), ("fw", 10.0, "팀 → 개인 확장 · 최우수상"),
-    ("semi", 12.0, "5인 팀 · 조장"), ("end", 4.0, ""),
+    ("title", 4.0, ""), ("fw", 10.0, "팀 → 개인 확장 · 최우수상"), ("semi", 12.0, "5인 팀 · 조장"),
+    ("bearing", 11.0, "개인 프로젝트"), ("end", 4.0, ""),
 ]
 TOTAL = sum(s[1] for s in SCENES)
 
@@ -134,5 +134,5 @@ if __name__ == "__main__":
     out = ROOT / "assets/reel"; out.mkdir(parents=True, exist_ok=True)
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-framerate", str(FPS), "-i", str(frames / "%05d.png"), "-c:v", "libx264", "-crf", "24",
                     "-preset", "slow", "-pix_fmt", "yuv420p", "-movflags", "+faststart", str(out / "showreel.mp4")], check=True)
-    Image.open(frames / f"{int(9.5 * FPS):05d}.png").save(out / "poster.webp", "WEBP", quality=82)
+    Image.open(frames / f"{int(10.0 * FPS):05d}.png").save(out / "poster.webp", "WEBP", quality=82)
     print("done", out)
