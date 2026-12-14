@@ -1,5 +1,5 @@
 """쇼릴(약 41초, 무음) 렌더링: python reel/render.py --tmp <임시폴더>
-재료: assets/shots/*.webp, assets/video/semi-ai-demo.mp4 → assets/reel/showreel.mp4, poster.webp
+재료: assets/shots/*.webp, reel/src/semi-ai-demo.mp4 → assets/reel/showreel.mp4, poster.webp
 필요: Pillow, ffmpeg, Windows 한글 글꼴(맑은 고딕)"""
 import argparse, math, shutil, subprocess
 from pathlib import Path
@@ -63,7 +63,7 @@ def stat(img, x, y, w, lab, val_s, sub, color, a):
 
 def load_demo_frames(tmp):
     d = tmp / "demo"; shutil.rmtree(d, ignore_errors=True); d.mkdir(parents=True)
-    subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(ROOT / "assets/video/semi-ai-demo.mp4"), "-vf", f"fps={FPS},scale=640:360",
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(ROOT / "reel/src/semi-ai-demo.mp4"), "-vf", f"fps={FPS},scale=640:360",
                     str(d / "%04d.png")], check=True)
     return d
 
