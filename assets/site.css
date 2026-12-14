@@ -5,14 +5,14 @@
    ============================================================ */
 
 :root {
-  --paper: #fafaff;
+  --paper: #fafcf5;
   --surface: #ffffff;
-  --ink: #1a1840;
-  --body: #2c3345;
-  --muted: #5b6475;
-  --rule: #e1e4f3;
-  --accent: #4f46e5;
-  --tint: #eef0ff;
+  --ink: #1a2312;
+  --body: #2c3326;
+  --muted: #5f6a52;
+  --rule: #e1e7d4;
+  --accent: #4d7c0f;
+  --tint: #eef6dc;
   --warn: #92400e;
   --warn-tint: #fef3c7;
 
@@ -26,14 +26,14 @@
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --paper: #0e1124;
-    --surface: #151937;
-    --ink: #eef0ff;
-    --body: #d5d9ee;
-    --muted: #9ea5c4;
-    --rule: #272c55;
-    --accent: #8f98ff;
-    --tint: #1d2250;
+    --paper: #0f130b;
+    --surface: #171c10;
+    --ink: #f1f6e6;
+    --body: #d6dcc9;
+    --muted: #a0aa8f;
+    --rule: #262e1c;
+    --accent: #a3e635;
+    --tint: #222c12;
     --warn: #fcd34d;
     --warn-tint: #3b2f0b;
     color-scheme: dark;
@@ -93,7 +93,8 @@ code { font-family: var(--mono); font-size: 0.86em; letter-spacing: 0; color: va
   display: inline-block; padding: 9px 18px; border-radius: 999px;
   border: 1px solid var(--accent); font-size: 14.5px; font-weight: 600;
 }
-.btn.primary { background: var(--accent); color: var(--paper); }
+.btn.primary { background: var(--accent); color: #fff; }
+@media (prefers-color-scheme: dark) { .btn.primary { color: #0f130b; } }
 .btn:hover { text-decoration: none; opacity: 0.88; }
 
 /* 단계 흐름 */
@@ -132,7 +133,7 @@ section { padding: 72px 0 8px; }
   padding: 1px 10px; border-radius: 999px; background: var(--tint);
   color: var(--accent); font-weight: 600; font-size: 13px;
 }
-.badge.award { background: var(--warn-tint); color: var(--warn); }
+.badge.award { background: transparent; color: var(--accent); border: 1px solid var(--accent); }
 .case h3 { font-size: 27px; line-height: 1.35; letter-spacing: -0.025em; color: var(--ink); }
 .case .tagline { margin-top: 6px; color: var(--muted); max-width: 44em; }
 
