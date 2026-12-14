@@ -231,7 +231,7 @@ figure.reel .ctl a:hover { text-decoration: none; }
 .nm-col button:hover, .nm-col a.nm-row:hover { background: var(--tint); }
 .nm-path { fill: none; stroke: var(--accent); stroke-width: 1.4; opacity: 0.28; transition: opacity .15s, stroke-width .15s; }
 .nm.has-sel .nm-path { opacity: 0.06; }
-.nm-path.on { opacity: 1; stroke-width: 2.2; }
+.nm.has-sel .nm-path.on { opacity: 1; stroke-width: 2.2; }
 .nm-dot { fill: var(--accent); }
 @media screen and (max-width: 760px) {
   .nm { grid-template-columns: 1fr; gap: 14px; }

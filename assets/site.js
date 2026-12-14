@@ -11,7 +11,7 @@
     var expsEl = document.getElementById('nm-exps');
     var svg = document.getElementById('nm-svg');
     var NS = 'http://www.w3.org/2000/svg';
-    var sRows = [], eRows = {}, paths = [], selected = null;
+    var sRows = [], eRows = {}, paths = [], selected = null, hovering = null;
 
     data.skills.forEach(function (s, i) {
       var b = document.createElement('button');
@@ -19,8 +19,10 @@
       b.textContent = s.name;
       b.setAttribute('aria-pressed', 'false');
       b.addEventListener('click', function () { select(selected === i ? null : i); });
-      b.addEventListener('mouseenter', function () { if (selected === null) preview(i); });
-      b.addEventListener('mouseleave', function () { if (selected === null) preview(null); });
+      b.addEventListener('mouseenter', function () { preview({ s: i }); });
+      b.addEventListener('mouseleave', function () { preview(null); });
+      b.addEventListener('focus', function () { preview({ s: i }); });
+      b.addEventListener('blur', function () { preview(null); });
       skillsEl.appendChild(b);
       sRows.push(b);
     });
@@ -31,30 +33,46 @@
       a.innerHTML = '<span class="nm-n"></span><span class="nm-s"></span>';
       a.firstChild.textContent = e.name;
       a.lastChild.textContent = e.sub;
+      a.addEventListener('mouseenter', function () { preview({ e: e.id }); });
+      a.addEventListener('mouseleave', function () { preview(null); });
+      a.addEventListener('focus', function () { preview({ e: e.id }); });
+      a.addEventListener('blur', function () { preview(null); });
       expsEl.appendChild(a);
       eRows[e.id] = a;
     });
 
-    function mark(i) {
-      var uses = i === null ? [] : data.skills[i].uses;
-      nm.classList.toggle('has-sel', i !== null);
+    /* sel: null | {s: 기술 번호} | {e: 경험 id} */
+    function mark(sel) {
+      var sk = sel && sel.s !== undefined ? sel.s : null;
+      var ex = sel && sel.e !== undefined ? sel.e : null;
+      var useSkill = function (k) {
+        return sk !== null ? k === sk : data.skills[k].uses.indexOf(ex) > -1;
+      };
+      var useExp = function (id) {
+        return ex !== null ? id === ex : data.skills[sk].uses.indexOf(id) > -1;
+      };
+      nm.classList.toggle('has-sel', !!sel);
       sRows.forEach(function (b, k) {
-        var on = k === i;
+        var on = !!sel && useSkill(k);
         b.classList.toggle('on', on);
-        b.classList.toggle('dim', i !== null && !on);
+        b.classList.toggle('dim', !!sel && !on);
       });
       data.experiences.forEach(function (e) {
-        var on = uses.indexOf(e.id) > -1;
+        var on = !!sel && useExp(e.id);
         eRows[e.id].classList.toggle('on', on);
-        eRows[e.id].classList.toggle('dim', i !== null && !on);
+        eRows[e.id].classList.toggle('dim', !!sel && !on);
       });
-      paths.forEach(function (p) { p.el.classList.toggle('on', i !== null && p.s === i); });
+      paths.forEach(function (p) {
+        var on = !!sel && (sk !== null ? p.s === sk : p.e === ex);
+        p.el.classList.toggle('on', on);
+      });
     }
-    function preview(i) { mark(i); }
+    function current() { return selected !== null ? { s: selected } : hovering; }
+    function preview(sel) { hovering = sel; if (selected === null) mark(sel); }
     function select(i) {
       selected = i;
       sRows.forEach(function (b, k) { b.setAttribute('aria-pressed', k === i ? 'true' : 'false'); });
-      mark(i);
+      mark(current());
     }
 
     function draw() {
@@ -79,7 +97,7 @@
           p.setAttribute('class', 'nm-path');
           p.setAttribute('d', 'M' + x1 + ',' + y1 + ' C' + (x1 + mid) + ',' + y1 + ' ' + (x2 - mid) + ',' + y2 + ' ' + x2 + ',' + y2);
           svg.appendChild(p);
-          paths.push({ el: p, s: i });
+          paths.push({ el: p, s: i, e: u });
         });
       });
       data.experiences.forEach(function (e) {
@@ -87,7 +105,7 @@
         dots += '<circle class="nm-dot" cx="' + x2 + '" cy="' + (er.top + er.height / 2 - box.top) + '" r="3.5"/>';
       });
       svg.insertAdjacentHTML('beforeend', dots);
-      mark(selected);
+      mark(current());
     }
     draw();
     var t;
