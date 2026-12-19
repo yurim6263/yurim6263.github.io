@@ -281,3 +281,5 @@ figure.reel .ctl a:hover { text-decoration: none; }
   .case h3 { font-size: 22px; }
   a { color: inherit; }
 }
+.simple figure.shot { max-width: 620px; }
+.simple figure.shot.widget { max-width: 280px; }
