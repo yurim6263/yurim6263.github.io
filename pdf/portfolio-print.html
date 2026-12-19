@@ -87,7 +87,7 @@ a{color:inherit;text-decoration:none}
 <tr><td><b>Bearing RUL</b></td><td>개인</td><td>센서 시계열 잔여 수명 예측과 시간 순서 검증</td><td>6</td></tr>
 <tr><td><b>segnal · job-compass<br>JobFlow · Flow Calendar</b></td><td>팀 · 개인</td><td>누수 예측 AI · 취업 준비 스킬 · 취업 준비 워크스페이스 · 로컬 캘린더</td><td>8</td></tr>
 </table>
-<div class="ft"><span>이유림 · AI / Data 포트폴리오</span><span>1 / 8</span></div>
+<div class="ft"><span>이유림 · AI / Data 포트폴리오</span><span>1 / 9</span></div>
 </section>
 
 <!-- 2. 교육 수상 기술 -->
@@ -104,7 +104,7 @@ a{color:inherit;text-decoration:none}
 <div class="row"><div class="k">서비스 연결<small>Backend · DB</small></div><div class="tags"><span>FastAPI</span><span>PostgreSQL</span><span>MySQL</span><span>Supabase</span><span>REST API</span><span>RAG</span><span>LLM API</span></div></div>
 <div class="row"><div class="k">Frontend<small>Runtime</small></div><div class="tags"><span>React</span><span>Next.js</span><span>three.js</span><span>Node.js</span><span>TypeScript</span><span>JavaScript</span><span>HTML / CSS</span><span>Tailwind CSS</span><span>Solara</span><span>PySide6</span></div></div>
 <div class="row"><div class="k">Infra · Tools</div><div class="tags"><span>Git / GitHub</span><span>Linux</span><span>Docker</span><span>AWS</span><span>SQLite</span></div></div>
-<div class="ft"><span>이유림 · AI / Data 포트폴리오</span><span>2 / 8</span></div>
+<div class="ft"><span>이유림 · AI / Data 포트폴리오</span><span>2 / 9</span></div>
 </section>
 
 <!-- 3. Five Weathers -->
@@ -119,7 +119,7 @@ a{color:inherit;text-decoration:none}
 <div class="row"><div class="k">개인으로 확장</div><div><ul><li>FastAPI · PostgreSQL 기반으로 Backend·DB 영역까지 재구현</li><li>ConvLSTM 기상 예측을 직접 구현, NSGA-II 다목적 최적화, 위험도 데이터 생성기 구현</li><li>AI 어시스턴트: 역할별 권한을 코드로 강제하고, 답변의 숫자와 인용을 검증</li></ul></div></div>
 <div class="row"><div class="k">사용 기술</div><div class="tags"><span>Python</span><span>XGBoost</span><span>Random Forest</span><span>ConvLSTM</span><span>NSGA-II</span><span>FastAPI</span><span>PostgreSQL</span><span>React</span></div></div>
 <p class="note">코드: <a href="https://github.com/yurim6263/UGV_simulation">github.com/yurim6263/UGV_simulation</a></p>
-<div class="ft"><span>이유림 · AI / Data 포트폴리오</span><span>3 / 8</span></div>
+<div class="ft"><span>이유림 · AI / Data 포트폴리오</span><span>3 / 9</span></div>
 </section>
 
 <!-- 4. Five Weathers 검증 -->
@@ -136,7 +136,7 @@ a{color:inherit;text-decoration:none}
 <tr><td><b>정적 지형 재현</b></td><td>팀 파일 대비 토지 99.6%, 도로 99.6%</td><td>위험도 식은 원본 코드가 없어 우리 가정</td></tr>
 <tr><td><b>AI 어시스턴트</b></td><td>실제 Gemini 호출로 질문 11개 중 11개 통과. 점수에 안 잡힌 단위 오류("90분"을 "9분"으로 답함)를 답변을 읽다가 발견해 도구를 고치고 평가에 추가</td><td>질문이 적어 일반적인 품질이 아니라 기본 동작 확인 수준</td></tr>
 </table>
-<div class="ft"><span>이유림 · AI / Data 포트폴리오</span><span>4 / 8</span></div>
+<div class="ft"><span>이유림 · AI / Data 포트폴리오</span><span>4 / 9</span></div>
 </section>
 
 <!-- 5. semi-ai -->
@@ -168,7 +168,7 @@ a{color:inherit;text-decoration:none}
 <h2 class="sp" style="margin-top:3mm">사용 기술</h2>
 <div class="tags"><span>Python</span><span>FastAPI</span><span>PostgreSQL</span><span>RAG</span><span>LLM API</span><span>Docker · AWS EC2</span></div>
 <p class="note" style="margin:2mm 0 0">코드: <a href="https://github.com/Ion-Mill/VF-2">github.com/Ion-Mill/VF-2</a></p>
-<div class="ft"><span>이유림 · AI / Data 포트폴리오</span><span>5 / 8</span></div>
+<div class="ft"><span>이유림 · AI / Data 포트폴리오</span><span>5 / 9</span></div>
 </section>
 
 <!-- 7. Bearing -->
@@ -182,7 +182,7 @@ a{color:inherit;text-decoration:none}
 <div class="row"><div class="k">접근</div><div>센서 4개 × Raw · Rolling Mean · Rolling STD · Trend로 <b>16개 feature</b>를 만들고, 상관 0.99999 이상인 RMS는 제외했습니다. Rolling window 50/100/200/500과 모델 4종(Linear Regression · RandomForest · XGBoost · MLP)을 같은 조건에서 비교했습니다.</div></div>
 <div class="row"><div class="k">검증</div><div>같은 모델인데 검증 방식만 바꿨더니 성능이 무너졌습니다. 미래 열화 상태가 학습에 섞이는 Random split의 낙관적 평가가 원인이었습니다. Time-based split과 Walk-forward로 다시 평가했고, XGBoost 평균 RMSE는 약 0.1049였습니다.
 <figure style="margin-top:3mm"><img src="../assets/shots/bearing-random-vs-time.webp" alt=""><figcaption>왼쪽 Random split은 점이 대각선에 붙지만, 오른쪽 Time-based split에서는 같은 모델이 0.3~0.7로 크게 높게 예측합니다.</figcaption></figure></div></div>
-<div class="ft"><span>이유림 · AI / Data 포트폴리오</span><span>6 / 8</span></div>
+<div class="ft"><span>이유림 · AI / Data 포트폴리오</span><span>6 / 9</span></div>
 </section>
 
 <!-- 8. Bearing 2 -->
@@ -200,17 +200,23 @@ a{color:inherit;text-decoration:none}
 <p>다만 데이터가 단일 Bearing trajectory라 이 높은 성능은 센서 기반 예지보전 능력보다 데이터의 label 생성 구조를 반영할 가능성이 큽니다. 일반화 평가에는 여러 bearing과 복수 고장 주기가 필요합니다.</p>
 <div class="row"><div class="k">사용 기술</div><div class="tags"><span>Python</span><span>Time Series</span><span>Walk-forward Validation</span><span>XGBoost</span><span>scikit-learn</span></div></div>
 <p class="note">코드: <a href="https://github.com/yurim6263/bearing_rul_prediction">github.com/yurim6263/bearing_rul_prediction</a></p>
-<div class="ft"><span>이유림 · AI / Data 포트폴리오</span><span>7 / 8</span></div>
+<div class="ft"><span>이유림 · AI / Data 포트폴리오</span><span>7 / 9</span></div>
 </section>
 
 <!-- 9. 그 외 + 연락 -->
 <section class="page">
 <div class="hd"><b>이유림</b><span>AI / DATA PORTFOLIO · 2026</span></div>
 <h2>그 외 작업</h2>
-<div class="row"><div class="k"><a href="https://github.com/yurim6263/segnal">segnal</a><small>K-뉴딜 해커톤 팀 · 2026.11<br>AI · Data 파트</small></div><div>연주기 세그먼트 냉각수 누수 확률을 예측하고, 근거를 담은 점검 작업지시서 초안을 만드는 AI 시스템입니다.<ul><li>온도·유량·압력·사용 기간을 함께 쓴 생존 분석 모델. 일 단위 백테스트 AUC 0.67 (톤수 순 교체 0.52), 하루 상위 3개 포착률 42.9% (톤수 순 32.1%, 무작위 23.1%)</li><li>원인 1순위 적중 64%, 근거 없으면 답하지 않는 질의응답. 작업지시서는 AI가 초안을 쓰고 문서 속 숫자를 자동으로 대조한 뒤 담당자가 승인</li><li>실데이터가 없어 합성 데이터 기준입니다. 평가에 쓴 누수가 28건뿐이라 AUC 차이의 90% 신뢰구간이 0.02~0.26으로 넓고, 효과는 현장 검증 전입니다.</li></ul></div></div>
-<div class="row"><div class="k"><a href="https://github.com/yurim6263/job-compass">job-compass</a><small>개인 · 2026.11 –<br>직접 쓰면서 개발 중</small></div><div>신입 취업 준비를 위한 Claude Code 스킬 8개입니다. 공고 수집·분석, 경험 카드 대조와 점수, 기업 조사, 자소서, 모의면접, 지원 현황·마감 관리를 하나의 흐름으로 이었습니다.<ul><li>계산은 스크립트가, 판정과 글쓰기는 모델이: 점수·날짜·정렬·글자수는 스크립트로 계산하고, 모든 사실 문장은 경험 카드에서만 가져옵니다</li><li>제출은 사람이: 지원서 제출과 메일 발송은 어떤 스킬도 하지 않고, 덮어쓰는 파일은 고치기 전에 사본을 남깁니다</li><li>가상 자료(가짜 볼트)로 시험 119개를 통과했지만, 실제 자료로는 아직 충분히 확인하지 못했습니다. 점수는 규칙 기반입니다.</li></ul></div></div>
-<div class="row"><div class="k"><a href="https://github.com/yurim6263/jobflow">JobFlow</a><small>개인 · 2026.09</small></div><div>채용공고를 하나의 지원 프로젝트로 전환해 준비·실행·회고를 연결하는 AI 기반 취업 준비 워크스페이스. 공고 URL·이미지 OCR 분석 결과는 사용자가 검토한 뒤 저장하고, AI를 쓸 수 없어도 핵심 기능은 동작합니다.<div class="tags" style="margin-top:1.5mm"><span>React</span><span>FastAPI</span><span>Supabase</span></div></div></div>
-<div class="row"><div class="k"><a href="https://github.com/yurim6263/flowcalendar">Flow Calendar</a><small>개인 · 2026.10</small></div><div>서버·계정 없이 내 컴퓨터에만 저장되는 로컬 우선 Windows 데스크톱 캘린더로, 직접 사용하며 업데이트하고 있습니다. 위젯 모드, 트레이 상주, 선택형 AI 일정 입력.<div class="tags" style="margin-top:1.5mm"><span>PySide6</span><span>SQLite</span></div></div></div>
+<div class="row"><div class="k"><a href="https://github.com/yurim6263/segnal">segnal</a><small>K-뉴딜 해커톤 팀 · 2026.11<br>AI · Data 파트</small></div><div>연주기 세그먼트 냉각수 누수 확률을 예측하고, 근거를 담은 점검 작업지시서 초안을 만드는 AI 시스템입니다.<ul><li>온도·유량·압력·사용 기간을 함께 쓴 생존 분석 모델. 일 단위 백테스트 AUC 0.67 (톤수 순 교체 0.52), 하루 상위 3개 포착률 42.9% (톤수 순 32.1%, 무작위 23.1%)</li><li>원인 1순위 적중 64%, 근거 없으면 답하지 않는 질의응답. 작업지시서는 AI가 초안을 쓰고 문서 속 숫자를 자동으로 대조한 뒤 담당자가 승인</li><li>실데이터가 없어 합성 데이터 기준입니다. 평가에 쓴 누수가 28건뿐이라 AUC 차이의 90% 신뢰구간이 0.02~0.26으로 넓고, 효과는 현장 검증 전입니다.</li></ul><figure style="width:62%;margin-top:2.5mm"><img src="../assets/shots/segnal-risk-board.webp" alt=""><figcaption>위험 예측 화면 (합성 데이터): 1위 세그먼트의 누수 확률, 유력 원인, 베어링 온도 추이</figcaption></figure></div></div>
+<div class="row"><div class="k"><a href="https://github.com/yurim6263/job-compass">job-compass</a><small>개인 · 2026.11 –<br>직접 쓰면서 개발 중</small></div><div>신입 취업 준비를 위한 Claude Code 스킬 8개입니다. 공고 수집·분석, 경험 카드 대조와 점수, 기업 조사, 자소서, 모의면접, 지원 현황·마감 관리를 하나의 흐름으로 이었습니다.<ul><li>계산은 스크립트가, 판정과 글쓰기는 모델이: 점수·날짜·정렬·글자수는 스크립트로 계산하고, 모든 사실 문장은 경험 카드에서만 가져옵니다</li><li>제출은 사람이: 지원서 제출과 메일 발송은 어떤 스킬도 하지 않고, 덮어쓰는 파일은 고치기 전에 사본을 남깁니다</li><li>가상 자료(가짜 볼트)로 시험 119개를 통과했지만, 실제 자료로는 아직 충분히 확인하지 못했습니다. 점수는 규칙 기반입니다.</li></ul><figure style="width:24%;margin-top:2.5mm"><img src="../assets/shots/job-compass-widget.webp" alt=""><figcaption>알림 위젯 (가상 회사 5곳이 든 시험용 볼트)</figcaption></figure></div></div>
+<div class="ft"><span>이유림 · AI / Data 포트폴리오</span><span>8 / 9</span></div>
+</section>
+
+<section class="page">
+<div class="hd"><b>이유림</b><span>AI / DATA PORTFOLIO · 2026</span></div>
+<h2>그 외 작업 (계속)</h2>
+<div class="row"><div class="k"><a href="https://github.com/yurim6263/jobflow">JobFlow</a><small>개인 · 2026.09</small></div><div>채용공고를 하나의 지원 프로젝트로 전환해 준비·실행·회고를 연결하는 AI 기반 취업 준비 워크스페이스. 공고 URL·이미지 OCR 분석 결과는 사용자가 검토한 뒤 저장하고, AI를 쓸 수 없어도 핵심 기능은 동작합니다.<div class="tags" style="margin-top:1.5mm"><span>React</span><span>FastAPI</span><span>Supabase</span></div><figure style="width:46%;margin-top:2.5mm"><img src="../assets/shots/jobflow-applications.webp" alt=""><figcaption>지원 관리 화면 (가상 데모 데이터): 단계, 준비도, 다음 행동, 마감 D-day</figcaption></figure></div></div>
+<div class="row"><div class="k"><a href="https://github.com/yurim6263/flowcalendar">Flow Calendar</a><small>개인 · 2026.10</small></div><div>서버·계정 없이 내 컴퓨터에만 저장되는 로컬 우선 Windows 데스크톱 캘린더로, 직접 사용하며 업데이트하고 있습니다. 위젯 모드, 트레이 상주, 선택형 AI 일정 입력.<div class="tags" style="margin-top:1.5mm"><span>PySide6</span><span>SQLite</span></div><figure style="width:46%;margin-top:2.5mm"><img src="../assets/shots/flowcalendar-main.webp" alt=""><figcaption>메인 화면 (데모용 가짜 데이터)</figcaption></figure></div></div>
 <div class="row"><div class="k">진행 중</div><div><b>mes-project</b>: 설비 데이터를 작업지시·자재 LOT와 연결해 불량을 역추적하는 미니 MES (가상 데이터, 1인 4주)</div></div>
 
 <h2 class="sp">연락</h2>
@@ -218,7 +224,7 @@ a{color:inherit;text-decoration:none}
 <div class="row"><div class="k">이메일</div><div><a href="mailto:dbfla6263@naver.com">dbfla6263@naver.com</a></div></div>
 <div class="row"><div class="k">GitHub</div><div class="url"><a href="https://github.com/yurim6263">github.com/yurim6263</a></div></div>
 <div class="row"><div class="k">포트폴리오</div><div class="url"><a href="https://yurim6263.github.io/">yurim6263.github.io</a></div></div>
-<div class="ft"><span>이유림 · AI / Data 포트폴리오</span><span>8 / 8</span></div>
+<div class="ft"><span>이유림 · AI / Data 포트폴리오</span><span>9 / 9</span></div>
 </section>
 </body>
 </html>
