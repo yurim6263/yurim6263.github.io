@@ -100,6 +100,11 @@
       "sub": "해커톤 팀, 2026.11"
     },
     {
+      "id": "job-compass",
+      "name": "job-compass",
+      "sub": "개인 프로젝트, 2026.11~"
+    },
+    {
       "id": "jobflow",
       "name": "JobFlow",
       "sub": "개인 프로젝트, 2026.09"
@@ -118,6 +123,7 @@
         "five-weathers",
         "semi-ai",
         "segnal",
+        "job-compass",
         "jobflow",
         "flow-calendar"
       ]
@@ -397,18 +403,33 @@
         <div class="v">
           <p>연주기 세그먼트 냉각수 누수 확률을 예측하고, 근거를 담은 점검 작업지시서 초안을 만드는 AI 시스템입니다.</p>
           <ul>
-            <li>온도·유량·압력·사용 기간을 함께 쓴 생존 분석 모델. 일 단위 백테스트 AUC <b>0.67</b> (톤수 순 교체 0.52)</li>
-            <li>원인 1순위 적중 64%, 근거 없으면 답하지 않는 질의응답</li>
-            <li class="limit">실데이터가 없어 <b>합성 데이터 기준</b>임을 먼저 밝혔고, 효과는 현장 검증 전입니다.</li></ul>
+            <li>온도·유량·압력·사용 기간을 함께 쓴 생존 분석 모델. 일 단위 백테스트 AUC <b>0.67</b> (톤수 순 교체 0.52), 하루 상위 3개 포착률 <b>42.9%</b> (톤수 순 32.1%, 무작위 23.1%)</li>
+            <li>원인 1순위 적중 64%, 근거 없으면 답하지 않는 질의응답. 작업지시서는 AI가 초안을 쓰고 문서 속 숫자를 자동으로 대조한 뒤 <b>담당자가 승인</b></li>
+            <li class="limit">실데이터가 없어 <b>합성 데이터 기준</b>입니다. 평가에 쓴 누수가 28건뿐이라 AUC 차이의 90% 신뢰구간이 0.02~0.26으로 넓고, 효과는 현장 검증 전입니다.</li></ul>
+          <figure class="shot"><img src="assets/shots/segnal-risk-board.webp" alt="Segnal 위험 예측 화면. 세그먼트 13개의 누수 위험 순위와 1위 세그먼트의 베어링 온도 추이" width="1440" height="900" loading="lazy"><figcaption>위험 예측 화면 (합성 데이터): 1위 세그먼트의 누수 확률, 유력 원인, 베어링 온도 추이</figcaption></figure>
+        </div>
+      </div>
+      <div class="row" id="job-compass">
+        <div class="k"><a href="https://github.com/yurim6263/job-compass">job-compass</a><small>개인 · 2026.11 –<br>직접 쓰면서 개발 중</small></div>
+        <div class="v">
+          <p>신입 취업 준비를 위한 Claude Code 스킬 8개입니다. 공고 수집·분석, 경험 카드 대조와 점수, 기업 조사, 자소서, 모의면접, 지원 현황·마감 관리를 하나의 흐름으로 이었습니다.</p>
+          <ul>
+            <li><b>계산은 스크립트가, 판정과 글쓰기는 모델이</b>: 점수·날짜·정렬·글자수는 스크립트로 계산하고, 모든 사실 문장은 경험 카드에서만 가져옵니다</li>
+            <li><b>제출은 사람이</b>: 지원서 제출과 메일 발송은 어떤 스킬도 하지 않고, 덮어쓰는 파일은 고치기 전에 사본을 남깁니다</li>
+            <li>작업 표시줄 알림 위젯(PySide6)으로 마감 임박과 진행 중인 지원을 확인</li>
+            <li class="limit">가상 자료(가짜 볼트)로 시험 119개를 통과했지만, 실제 자료로는 아직 충분히 확인하지 못했습니다. 점수는 규칙 기반입니다.</li></ul>
+          <figure class="shot widget"><img src="assets/shots/job-compass-widget.webp" alt="job-compass 알림 위젯. 마감 임박 1, 오늘 새 후보 0, 진행 중 4와 진행 중인 지원 목록" width="525" height="820" loading="lazy"><figcaption>알림 위젯 (가상 회사 5곳이 든 시험용 볼트)</figcaption></figure>
         </div>
       </div>
       <div class="row" id="jobflow">
         <div class="k"><a href="https://github.com/yurim6263/jobflow">JobFlow</a><small>개인 · 2026.09</small></div>
-        <div class="v">채용공고를 하나의 지원 프로젝트로 전환해 준비·실행·회고를 연결하는 AI 기반 취업 준비 워크스페이스. 공고 URL·이미지 OCR 분석 결과는 사용자가 검토한 뒤 저장하고, AI를 쓸 수 없어도 핵심 기능은 동작합니다. <span class="limit">(React · FastAPI · Supabase)</span></div>
+        <div class="v">채용공고를 하나의 지원 프로젝트로 전환해 준비·실행·회고를 연결하는 AI 기반 취업 준비 워크스페이스. 공고 URL·이미지 OCR 분석 결과는 사용자가 검토한 뒤 저장하고, AI를 쓸 수 없어도 핵심 기능은 동작합니다. <span class="limit">(React · FastAPI · Supabase)</span>
+          <figure class="shot"><img src="assets/shots/jobflow-applications.webp" alt="JobFlow 지원 관리 화면. 지원 단계, 준비도, 다음 행동, 마감 D-day를 카드로 보여준다" width="1440" height="900" loading="lazy"><figcaption>지원 관리 화면 (가상 데모 데이터): 단계, 준비도, 다음 행동, 마감 D-day</figcaption></figure></div>
       </div>
       <div class="row" id="flow-calendar">
         <div class="k"><a href="https://github.com/yurim6263/flowcalendar">Flow Calendar</a><small>개인 · 2026.10</small></div>
-        <div class="v">서버·계정 없이 내 컴퓨터에만 저장되는 로컬 우선 Windows 데스크톱 캘린더로, 직접 사용하며 업데이트하고 있습니다. 위젯 모드, 트레이 상주, 선택형 AI 일정 입력. <span class="limit">(PySide6 · SQLite)</span></div>
+        <div class="v">서버·계정 없이 내 컴퓨터에만 저장되는 로컬 우선 Windows 데스크톱 캘린더로, 직접 사용하며 업데이트하고 있습니다. 위젯 모드, 트레이 상주, 선택형 AI 일정 입력. <span class="limit">(PySide6 · SQLite)</span>
+          <figure class="shot"><img src="assets/shots/flowcalendar-main.webp" alt="Flow Calendar 메인 화면. 월간 달력, 할 일, 메모" width="1280" height="800" loading="lazy"><figcaption>메인 화면 (데모용 가짜 데이터)</figcaption></figure></div>
       </div>
       <div class="row">
         <div class="k">진행 중</div>
