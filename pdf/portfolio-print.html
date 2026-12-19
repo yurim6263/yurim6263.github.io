@@ -85,7 +85,7 @@ a{color:inherit;text-decoration:none}
 <tr><td><b>Five Weathers</b></td><td>팀 → 개인 확장<br>최우수상</td><td>기상·지형 위험을 반영한 정찰 UGV 편성·경로 추천 시스템</td><td>3</td></tr>
 <tr><td><b>semi-ai · 이브</b></td><td>5인 팀 · 조장</td><td>설비·생산 상황을 근거와 함께 알려 주는 AI 운영 비서</td><td>5</td></tr>
 <tr><td><b>Bearing RUL</b></td><td>개인</td><td>센서 시계열 잔여 수명 예측과 시간 순서 검증</td><td>6</td></tr>
-<tr><td><b>segnal · JobFlow<br>Flow Calendar</b></td><td>팀 · 개인</td><td>누수 예측 AI · 취업 준비 워크스페이스 · 로컬 캘린더</td><td>8</td></tr>
+<tr><td><b>segnal · job-compass<br>JobFlow · Flow Calendar</b></td><td>팀 · 개인</td><td>누수 예측 AI · 취업 준비 스킬 · 취업 준비 워크스페이스 · 로컬 캘린더</td><td>8</td></tr>
 </table>
 <div class="ft"><span>이유림 · AI / Data 포트폴리오</span><span>1 / 8</span></div>
 </section>
@@ -118,7 +118,7 @@ a{color:inherit;text-decoration:none}
 <div class="row"><div class="k">팀에서 맡은 일</div><div><ul><li>기상 데이터 전처리</li><li>Random Forest · XGBoost 예측 모델 구축, 하이퍼파라미터 튜닝, 성능 평가</li><li>UI/UX 설계·구현, 예측 결과 시각화</li></ul></div></div>
 <div class="row"><div class="k">개인으로 확장</div><div><ul><li>FastAPI · PostgreSQL 기반으로 Backend·DB 영역까지 재구현</li><li>ConvLSTM 기상 예측을 직접 구현, NSGA-II 다목적 최적화, 위험도 데이터 생성기 구현</li><li>AI 어시스턴트: 역할별 권한을 코드로 강제하고, 답변의 숫자와 인용을 검증</li></ul></div></div>
 <div class="row"><div class="k">사용 기술</div><div class="tags"><span>Python</span><span>XGBoost</span><span>Random Forest</span><span>ConvLSTM</span><span>NSGA-II</span><span>FastAPI</span><span>PostgreSQL</span><span>React</span></div></div>
-<p class="note">코드: github.com/yurim6263/UGV_simulation</p>
+<p class="note">코드: <a href="https://github.com/yurim6263/UGV_simulation">github.com/yurim6263/UGV_simulation</a></p>
 <div class="ft"><span>이유림 · AI / Data 포트폴리오</span><span>3 / 8</span></div>
 </section>
 
@@ -126,7 +126,7 @@ a{color:inherit;text-decoration:none}
 <section class="page">
 <div class="hd"><b>이유림</b><span>AI / DATA PORTFOLIO · 2026</span></div>
 <p class="eyebrow">Five Weathers</p>
-<h2>검증 결과 (좋은 것만 적지 않았습니다)</h2>
+<h2>검증 결과</h2>
 <table class="t">
 <tr><th>항목</th><th>결과</th><th>한계</th></tr>
 <tr><td><b>ConvLSTM 기상 예측</b></td><td>시험 구간 평균 오차가 지속성 기준선보다 모든 변수·예측 시간에서 낮음 (18칸 중 18)</td><td>강한 비(≥ 1 mm/h) 탐지는 지속성보다 나쁨</td></tr>
@@ -167,7 +167,7 @@ a{color:inherit;text-decoration:none}
 <p>운영 데이터가 가상이라 현장 효과(정지 시간 감소 등)는 측정하지 못했습니다. 프롬프트 인젝션 전용 테스트와 공장 소음 속 음성 입력은 시험하지 못했고, 서버는 한 대입니다.</p>
 <h2 class="sp" style="margin-top:3mm">사용 기술</h2>
 <div class="tags"><span>Python</span><span>FastAPI</span><span>PostgreSQL</span><span>RAG</span><span>LLM API</span><span>Docker · AWS EC2</span></div>
-<p class="note" style="margin:2mm 0 0">코드: github.com/Ion-Mill/VF-2</p>
+<p class="note" style="margin:2mm 0 0">코드: <a href="https://github.com/Ion-Mill/VF-2">github.com/Ion-Mill/VF-2</a></p>
 <div class="ft"><span>이유림 · AI / Data 포트폴리오</span><span>5 / 8</span></div>
 </section>
 
@@ -199,7 +199,7 @@ a{color:inherit;text-decoration:none}
 <p>RUL이 시간과 사실상 선형(R² ≈ 1.0)이라 센서 없이 시간만 쓴 Linear Regression이 거의 완벽하게 설명했고, 최종 모델을 Time-only Linear Regression으로 선정했습니다.</p>
 <p>다만 데이터가 단일 Bearing trajectory라 이 높은 성능은 센서 기반 예지보전 능력보다 데이터의 label 생성 구조를 반영할 가능성이 큽니다. 일반화 평가에는 여러 bearing과 복수 고장 주기가 필요합니다.</p>
 <div class="row"><div class="k">사용 기술</div><div class="tags"><span>Python</span><span>Time Series</span><span>Walk-forward Validation</span><span>XGBoost</span><span>scikit-learn</span></div></div>
-<p class="note">코드: github.com/yurim6263/bearing_rul_prediction</p>
+<p class="note">코드: <a href="https://github.com/yurim6263/bearing_rul_prediction">github.com/yurim6263/bearing_rul_prediction</a></p>
 <div class="ft"><span>이유림 · AI / Data 포트폴리오</span><span>7 / 8</span></div>
 </section>
 
@@ -207,16 +207,17 @@ a{color:inherit;text-decoration:none}
 <section class="page">
 <div class="hd"><b>이유림</b><span>AI / DATA PORTFOLIO · 2026</span></div>
 <h2>그 외 작업</h2>
-<div class="row"><div class="k">segnal<small>K-뉴딜 해커톤 팀 · 2026.11<br>AI · Data 파트</small></div><div>연주기 세그먼트 냉각수 누수 확률을 예측하고, 근거를 담은 점검 작업지시서 초안을 만드는 AI 시스템입니다.<ul><li>온도·유량·압력·사용 기간을 함께 쓴 생존 분석 모델. 일 단위 백테스트 AUC 0.67 (톤수 순 교체 0.52)</li><li>원인 1순위 적중 64%, 근거 없으면 답하지 않는 질의응답</li><li>실데이터가 없어 합성 데이터 기준임을 먼저 밝혔고, 효과는 현장 검증 전입니다.</li></ul></div></div>
-<div class="row"><div class="k">JobFlow<small>개인 · 2026.09</small></div><div>채용공고를 하나의 지원 프로젝트로 전환해 준비·실행·회고를 연결하는 AI 기반 취업 준비 워크스페이스. 공고 URL·이미지 OCR 분석 결과는 사용자가 검토한 뒤 저장하고, AI를 쓸 수 없어도 핵심 기능은 동작합니다.<div class="tags" style="margin-top:1.5mm"><span>React</span><span>FastAPI</span><span>Supabase</span></div></div></div>
-<div class="row"><div class="k">Flow Calendar<small>개인 · 2026.10</small></div><div>서버·계정 없이 내 컴퓨터에만 저장되는 로컬 우선 Windows 데스크톱 캘린더로, 직접 사용하며 업데이트하고 있습니다. 위젯 모드, 트레이 상주, 선택형 AI 일정 입력.<div class="tags" style="margin-top:1.5mm"><span>PySide6</span><span>SQLite</span></div></div></div>
+<div class="row"><div class="k"><a href="https://github.com/yurim6263/segnal">segnal</a><small>K-뉴딜 해커톤 팀 · 2026.11<br>AI · Data 파트</small></div><div>연주기 세그먼트 냉각수 누수 확률을 예측하고, 근거를 담은 점검 작업지시서 초안을 만드는 AI 시스템입니다.<ul><li>온도·유량·압력·사용 기간을 함께 쓴 생존 분석 모델. 일 단위 백테스트 AUC 0.67 (톤수 순 교체 0.52), 하루 상위 3개 포착률 42.9% (톤수 순 32.1%, 무작위 23.1%)</li><li>원인 1순위 적중 64%, 근거 없으면 답하지 않는 질의응답. 작업지시서는 AI가 초안을 쓰고 문서 속 숫자를 자동으로 대조한 뒤 담당자가 승인</li><li>실데이터가 없어 합성 데이터 기준입니다. 평가에 쓴 누수가 28건뿐이라 AUC 차이의 90% 신뢰구간이 0.02~0.26으로 넓고, 효과는 현장 검증 전입니다.</li></ul></div></div>
+<div class="row"><div class="k"><a href="https://github.com/yurim6263/job-compass">job-compass</a><small>개인 · 2026.11 –<br>직접 쓰면서 개발 중</small></div><div>신입 취업 준비를 위한 Claude Code 스킬 8개입니다. 공고 수집·분석, 경험 카드 대조와 점수, 기업 조사, 자소서, 모의면접, 지원 현황·마감 관리를 하나의 흐름으로 이었습니다.<ul><li>계산은 스크립트가, 판정과 글쓰기는 모델이: 점수·날짜·정렬·글자수는 스크립트로 계산하고, 모든 사실 문장은 경험 카드에서만 가져옵니다</li><li>제출은 사람이: 지원서 제출과 메일 발송은 어떤 스킬도 하지 않고, 덮어쓰는 파일은 고치기 전에 사본을 남깁니다</li><li>가상 자료(가짜 볼트)로 시험 119개를 통과했지만, 실제 자료로는 아직 충분히 확인하지 못했습니다. 점수는 규칙 기반입니다.</li></ul></div></div>
+<div class="row"><div class="k"><a href="https://github.com/yurim6263/jobflow">JobFlow</a><small>개인 · 2026.09</small></div><div>채용공고를 하나의 지원 프로젝트로 전환해 준비·실행·회고를 연결하는 AI 기반 취업 준비 워크스페이스. 공고 URL·이미지 OCR 분석 결과는 사용자가 검토한 뒤 저장하고, AI를 쓸 수 없어도 핵심 기능은 동작합니다.<div class="tags" style="margin-top:1.5mm"><span>React</span><span>FastAPI</span><span>Supabase</span></div></div></div>
+<div class="row"><div class="k"><a href="https://github.com/yurim6263/flowcalendar">Flow Calendar</a><small>개인 · 2026.10</small></div><div>서버·계정 없이 내 컴퓨터에만 저장되는 로컬 우선 Windows 데스크톱 캘린더로, 직접 사용하며 업데이트하고 있습니다. 위젯 모드, 트레이 상주, 선택형 AI 일정 입력.<div class="tags" style="margin-top:1.5mm"><span>PySide6</span><span>SQLite</span></div></div></div>
 <div class="row"><div class="k">진행 중</div><div><b>mes-project</b>: 설비 데이터를 작업지시·자재 LOT와 연결해 불량을 역추적하는 미니 MES (가상 데이터, 1인 4주)</div></div>
 
 <h2 class="sp">연락</h2>
 <p>궁금한 점이 있으면 편하게 연락 주세요.</p>
-<div class="row"><div class="k">이메일</div><div>dbfla6263@naver.com</div></div>
-<div class="row"><div class="k">GitHub</div><div class="url">github.com/yurim6263</div></div>
-<div class="row"><div class="k">포트폴리오</div><div class="url">yurim6263.github.io</div></div>
+<div class="row"><div class="k">이메일</div><div><a href="mailto:dbfla6263@naver.com">dbfla6263@naver.com</a></div></div>
+<div class="row"><div class="k">GitHub</div><div class="url"><a href="https://github.com/yurim6263">github.com/yurim6263</a></div></div>
+<div class="row"><div class="k">포트폴리오</div><div class="url"><a href="https://yurim6263.github.io/">yurim6263.github.io</a></div></div>
 <div class="ft"><span>이유림 · AI / Data 포트폴리오</span><span>8 / 8</span></div>
 </section>
 </body>
